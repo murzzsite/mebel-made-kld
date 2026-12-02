@@ -15,7 +15,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 var(--font-text);overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 var(--font-text);overflow-x:hidden;font-feature-settings:"lnum" 1}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--teal-d)}
 h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.015em;line-height:1.04;text-wrap:balance;overflow-wrap:anywhere;margin:0}
@@ -249,8 +249,11 @@ h2.mask .ln i{display:block;font-style:normal}
   .proj{margin-top:64px}
   .proj--flip .proj__photos{order:0}
   .scene__pin{padding:84px 0 32px;align-items:flex-start}
-  .scene__grid{gap:20px}
-  .scene__head h2{margin-bottom:16px}
+  .scene__grid{gap:16px}
+  .scene__head{display:contents}
+  .scene__head h2{margin-bottom:0;order:0}
+  .scene__art{order:1}
+  .caps{order:2}
   .cap{padding:10px 0 10px 50px}
   .cap::before{width:32px;height:32px;top:9px;font-size:16px}
   .cap b{font-size:18px}
