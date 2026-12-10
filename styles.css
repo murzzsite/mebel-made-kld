@@ -8,8 +8,11 @@
   --teal-l:#dff3f2;
   --gold:#a88a5e;
   --line:#d3dbd9;
-  --font-display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-  --font-text:'Golos Text',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --font-display:'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --font-script:'Great Vibes',cursive;
+  --graphite:#3f4245;
+  --aqua:#69e8e8;
+  --font-text:'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   --r:14px;
   --mk-bg:var(--bg);--mk-text:var(--ink);--mk-accent:var(--teal-d);--mk-muted:var(--muted);
 }
@@ -303,3 +306,31 @@ h2.mask .ln i{display:block;font-style:normal}
 }
 .no-anim .cap{opacity:1}
 .no-anim .cap span{max-height:none;margin-top:6px}
+
+/* фирменный стиль клиента: графит, бирюза, оригинальный логотип */
+h1,h2,h3{letter-spacing:-.022em;line-height:1.1}
+h2{font-size:clamp(32px,4.2vw,54px)}
+h3{font-size:clamp(25px,2.4vw,32px);line-height:1.18}
+.header,.header.scrolled{background:var(--graphite);box-shadow:0 1px 0 rgba(255,255,255,.08);backdrop-filter:none}
+.logo__img{width:clamp(170px,17vw,232px);height:auto}
+.nav a{color:#fff}.nav a:hover{color:var(--aqua)}
+.header__phone{color:#fff}
+.header .btn--small{background:var(--aqua);color:#14292a}
+.header .btn--small:hover{background:#8ff2f2}
+.burger i{background:#fff}
+.hero__place{font:400 40px/1.2 var(--font-script);color:var(--teal-d);margin-bottom:10px}
+.hero__title{font-size:clamp(38px,4.6vw,66px);line-height:1.08;letter-spacing:-.028em}
+.hero__prices dd{font-size:30px}
+.spec__title{font-size:19px}
+.rows__name{font-size:clamp(23px,2.2vw,30px)}
+.terms__list b{font-size:22px;line-height:1.2}
+.calc__sum{font-size:clamp(28px,3.2vw,42px);line-height:1.15}
+.range output{font-size:24px}
+.contacts__big{font-size:clamp(30px,3.4vw,42px)}
+.design__price b{font-size:30px}
+.footer{background:var(--graphite)}
+.footer__name img{width:220px}
+@media (max-width:1180px){.header__phone{font-size:16px}.logo__img{width:180px}}
+@media (max-width:1100px){.nav a,.nav a:hover{color:var(--ink)}.logo__img{width:200px}}
+@media (max-width:560px){.logo__img{width:172px}.hero__title{font-size:clamp(33px,9.4vw,46px)}.hero__prices dd{font-size:27px}.hero__place{font-size:36px}}
+@media (max-width:380px){.logo__img{width:158px}}

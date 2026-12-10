@@ -55,7 +55,9 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/7R5ZBE3XLW'
     const base = +t.value, lvl = +val('level').value, fac = +val('facade').value, hw = +val('hw').value;
     const top = grpTop.hidden ? 0 : +val('top').value;
     const isl = kitchen ? +val('island').value : 0;
-    const min = L * base * lvl * fac * hw + top * L + isl, max = min * 1.25;
+    // нижняя граница: кухня от 70 000 ₽ за п. м., шкафы и гардеробные от 100 000 ₽
+    const floor = kitchen ? L * 70000 : t.dataset.label === 'Шкаф или гардеробная' ? 100000 : 0;
+    const min = Math.max(floor, L * base * lvl * fac * hw + top * L + isl), max = min * 1.25;
     lenOut.textContent = L.toFixed(1).replace('.', ',') + ' м';
     sum.textContent = `от ${fmt(min)} до ${fmt(max)} ₽`;
     const parts = [t.dataset.label, L.toFixed(1).replace('.', ',') + ' м', 'комплектация ' + val('level').dataset.label.toLowerCase(), 'фасады ' + val('facade').dataset.label];
@@ -72,7 +74,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/7R5ZBE3XLW'
   $('#calcSend').addEventListener('click', () => {
     $('#calcField').value = calcText;
     const lbl = val('type').dataset.label;
-    pick(lbl === 'Гардеробная' ? 'Шкаф или гардеробная' : lbl === 'Санузел' ? 'Мебель для санузла' : lbl);
+    pick(lbl === 'Санузел' ? 'Мебель для санузла' : lbl);
     const cm = $('#comment');
     if (!cm.value) cm.value = 'Расчёт с сайта: ' + calcText;
   });
@@ -95,7 +97,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/7R5ZBE3XLW'
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       label.textContent = 'Заявка отправлена';
-      note.textContent = 'Спасибо! Перезвоним и договоримся о замере.';
+      note.textContent = 'Спасибо, заявка получена. Свяжемся с вами и согласуем замер.';
       form.reset();
     } catch (err) {
       console.warn(err);
