@@ -334,3 +334,9 @@ h3{font-size:clamp(25px,2.4vw,32px);line-height:1.18}
 @media (max-width:1100px){.nav a,.nav a:hover{color:var(--ink)}.logo__img{width:200px}}
 @media (max-width:560px){.logo__img{width:172px}.hero__title{font-size:clamp(33px,9.4vw,46px)}.hero__prices dd{font-size:27px}.hero__place{font-size:36px}}
 @media (max-width:380px){.logo__img{width:158px}}
+
+/* прямая связь на первом экране, кнопка звонка появляется после него */
+.hero__direct{margin:18px 0 0;font-size:17px;color:var(--muted)}
+.hero__direct a{font-weight:600;white-space:nowrap}
+.fab{transition:opacity .25s,visibility .25s}
+.fab.is-off{opacity:0;visibility:hidden}

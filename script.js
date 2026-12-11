@@ -11,7 +11,8 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/7R5ZBE3XLW'
 
   /* шапка и меню */
   const header = $('#header'), burger = $('#burger'), nav = $('#nav');
-  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  const fab = $('.fab');
+  const onScroll = () => { header.classList.toggle('scrolled', scrollY > 8); fab.classList.toggle('is-off', scrollY < 520); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const setMenu = o => { burger.classList.toggle('is-open', o); nav.classList.toggle('is-open', o); burger.setAttribute('aria-expanded', o); };
   burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
